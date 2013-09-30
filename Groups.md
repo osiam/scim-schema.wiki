@@ -8,7 +8,11 @@ Chapters:
 - [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/Groups#getting-and-setting-of-attributes)
 
 Attributes
-
+- [displayName](https://github.com/osiam/scim-schema/wiki/Groups#displayname)
+- [externalId](https://github.com/osiam/scim-schema/wiki/Groups#externalid)
+- [id](https://github.com/osiam/scim-schema/wiki/Groups#id)
+- [members](https://github.com/osiam/scim-schema/wiki/Groups#members)
+- [meta](https://github.com/osiam/scim-schema/wiki/Groups#meta)
 
 ### Getting and Setting of Attributes
 
