@@ -5,7 +5,7 @@ For a explanation about the "meaning" of the single fields please have a look at
 
 
 Chapters:
-- [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/Group#getting-and-setting-of-attributes)
+- [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/Groups#getting-and-setting-of-attributes)
 
 Attributes
 
@@ -35,3 +35,81 @@ Group.Builder builder;
 ```
 
 object to explain all setter.
+
+### displayName
+
+**GET:**
+```
+String displayName = group.getDisplayName();
+```
+
+**SET:**
+```
+builder = new Group.Builder("displayName");
+
+### externalId
+
+Used to be able to match the OSIAM Group with a Group in a external System.
+
+**GET:**
+```
+String externalId = group.getExternalId();
+```
+
+**SET:**
+```
+builder.setExternalId("external ID");
+```
+
+### id
+
+The id is automatic given by the OSIAM Server at the Moment the Group is created.
+The id will be provided as String but is based on a UUID.
+
+**GET:**
+```
+String id = group.getId();
+UUID uuid = UUID.fromString(id);
+```
+
+### members
+
+The getMembers() method provides a List of member id's. These member can be Users or Groups.
+With this id you can get the user or the group you need from the OSIAM Server
+
+**GET:**
+```
+List<Member> groupMembers = group.getMembers();
+Member firstMember = groupMembers.get(0);
+String value = firstMember.getValue();
+UUID id = UUID.fromString(value);
+MemberType type = firstMember.getType();
+```
+
+**SET:**
+```
+Member newMember = new Member.Builder()
+            .setValue(<uuid_from_a_group_or_a_user>)
+            .build();
+List<Member> members = new ArrayList<>();
+groups.add(newMember);
+builder.setMembers(members);
+```
+
+The possible MemberType`s are
+
+> USER, GROUP
+
+### meta
+
+**GET:**
+```
+Meta metaData = group.getMeta();
+Date lastMod =  metaData.getLastModified();
+//...
+```
+
+**SET:**
+```
+// the meta data is set by the OSIAM server
+```
