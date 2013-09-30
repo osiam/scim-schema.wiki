@@ -284,11 +284,64 @@ groups.add(newGroupRef);
 builder.setGroups(groups);
 ```
 
+### ims
+
+**GET:**
+```
+List<Ims> groupRefList = user.getIms();
+Ims firstGroupRef = groupRefList.get(0);
+String value = firstGroupRef.getValue();
+ImsType type = firstGroupRef.getType();
+//...
+```
+
+**SET:**
+```
+Ims newIms = new Ims.Builder()
+           .setValue("ims address")
+           .setType(ImsType.AIM)
+           .build();
+List<Ims> ims = new ArrayList<>();
+ims.add(newIms);
+builder.setIms(ims);
+```
+
+### meta
+
+**GET:**
+```
+Meta metaData = user.getMeta();
+Date lastMod =  metaData.getLastModified();
+//...
+```
+
+**SET:**
+```
+// the meta data is set by the OSIAM server
+```
+
+### name
+
+**GET:**
+```
+Name name = user.getName();
+String givenName = name.getGivenName();
+//...
+```
+
+**SET:**
+```
+Name newName = new Name.Builder()
+            .setGivenName("givenName")
+            //...
+            .build();
+builder.setName(newName);
+```
+
 ### 
 
 **GET:**
 ```
-
 ```
 
 **SET:**
@@ -300,7 +353,6 @@ builder.setGroups(groups);
 
 **GET:**
 ```
-
 ```
 
 **SET:**
@@ -312,7 +364,50 @@ builder.setGroups(groups);
 
 **GET:**
 ```
+```
 
+**SET:**
+```
+
+```
+
+### 
+
+**GET:**
+```
+```
+
+**SET:**
+```
+
+```
+
+### 
+
+**GET:**
+```
+```
+
+**SET:**
+```
+
+```
+
+### 
+
+**GET:**
+```
+```
+
+**SET:**
+```
+
+```
+
+### 
+
+**GET:**
+```
 ```
 
 **SET:**
