@@ -138,6 +138,29 @@ String externalId = user.getExternalId();
 builder.setExternalId("external ID");
 ```
 
+### groups
+The getGroups() method provides a List of Group id's where the actual User is a member of.
+With this group id you can get the group you need from the OSIAM Server
+
+**GET:**
+```
+List<GroupRef> groupRefList = user.getGroups();
+GroupRef firstGroupRef = groupRefList.get(0);
+String value = firstGroupRef.getValue();
+UUID groupId = UUID.fromString(value);
+GroupRefType type = firstGroupRef.getType();
+```
+
+**SET:**
+```
+GroupRef newGroupRef = new GroupRef.Builder()
+            .setValue("<uuid_from_a_group_where_the_User_is_a_member>")
+            .build();
+List<GroupRef> groups = new ArrayList<>();
+groups.add(newGroupRef);
+builder.setGroups(groups);
+```
+
 ### id
 
 The id is automatic given by the OSIAM Server at the Moment the User is created.
@@ -147,6 +170,27 @@ The id will be provided as String but is based on a UUID.
 ```
 String id = user.getId();
 UUID uuid = UUID.fromString(id);
+```
+
+### ims
+
+**GET:**
+```
+List<Ims> groupRefList = user.getIms();
+Ims firstGroupRef = groupRefList.get(0);
+String value = firstGroupRef.getValue();
+ImsType type = firstGroupRef.getType();
+```
+
+**SET:**
+```
+Ims newIms = new Ims.Builder()
+           .setValue("ims address")
+           .setType(ImsType.AIM)
+           .build();
+List<Ims> ims = new ArrayList<>();
+ims.add(newIms);
+builder.setIms(ims);
 ```
 
 ### locale
@@ -159,6 +203,38 @@ String local = user.getLocale();
 **SET:**
 ```
 builder.setLocale("local");
+```
+
+
+### meta
+
+**GET:**
+```
+Meta metaData = user.getMeta();
+Date lastMod =  metaData.getLastModified();
+//...
+```
+
+**SET:**
+```
+// the meta data is set by the OSIAM server
+```
+
+### name
+
+**GET:**
+```
+Name name = user.getName();
+String givenName = name.getGivenName();
+```
+
+**SET:**
+```
+Name newName = new Name.Builder()
+            .setGivenName("givenName")
+            //...
+            .build();
+builder.setName(newName);
 ```
 
 ### nickName
@@ -186,6 +262,48 @@ String nullPassword = user.getPassword(); // The password is always null
 builder.setPassword("password of the User to be created");
 ```
 
+### phoneNumbers
+
+**GET:**
+```
+List<PhoneNumber> phoneNumberList = user.getPhoneNumbers();
+PhoneNumber firstPhoneNumber = phoneNumberList.get(0);
+String value = firstPhoneNumber.getValue();
+PhoneNumberType type = firstPhoneNumber.getType();
+```
+
+**SET:**
+```
+PhoneNumber newPhoneNumber = new PhoneNumber.Builder()
+            		.setValue("012345678")
+            		.setType(PhoneNumberType.HOME)
+            		.build();
+List<PhoneNumber> phoneNumbers = new ArrayList<>();
+phoneNumbers.add(newPhoneNumber);
+builder.setPhoneNumbers(phoneNumbers);
+```
+
+### photos
+
+**GET:**
+```
+ List<Photo> photoList = user.getPhotos();
+Photo firstPhoto = photoList.get(0);
+String value = firstPhoto.getValue();
+PhotoType type = firstPhoto.getType();
+```
+
+**SET:**
+```
+Photo newPhoto = new Photo.Builder()
+            .setValue("http://www.exampleMe.html/myPhoto.jpg")
+            .setType(PhotoType.PHOTO)
+            .build();
+List<Photo> photos = new ArrayList<>();
+photos.add(newPhoto);
+builder.setPhotos(photos);
+```
+
 ### preferredLanguage
 
 **GET:**
@@ -208,6 +326,25 @@ String profileUrl = user.getProfileUrl();
 **SET:**
 ```
 builder.setProfileUrl("http://www.myProfile.com");
+```
+
+### roles
+
+**GET:**
+```
+List<Role> roleList = user.getRoles();
+Role firstRole = roleList.get(0);
+String value = firstRole.getValue();
+```
+
+**SET:**
+```
+Role newRole = new Role.Builder()
+            	.setValue("example Student")
+            	.build();
+List<Role> roles = new ArrayList<>();
+roles.add(newRole);
+builder.setRoles(roles);
 ```
 
 ### timezone
@@ -256,142 +393,6 @@ String userType = user.getUserType();
 **SET:**
 ```
 builder.setUserType("type of the User");
-```
-
-### groups
-The getGroups() method provides a List of Group id's where the actual User is a member of.
-With this group id you can get the group you need from the OSIAM Server
-
-**GET:**
-```
-List<GroupRef> groupRefList = user.getGroups();
-GroupRef firstGroupRef = groupRefList.get(0);
-String value = firstGroupRef.getValue();
-UUID groupId = UUID.fromString(value);
-GroupRefType type = firstGroupRef.getType();
-```
-
-**SET:**
-```
-GroupRef newGroupRef = new GroupRef.Builder()
-            .setValue("<uuid_from_a_group_where_the_User_is_a_member>")
-            .build();
-List<GroupRef> groups = new ArrayList<>();
-groups.add(newGroupRef);
-builder.setGroups(groups);
-```
-
-### ims
-
-**GET:**
-```
-List<Ims> groupRefList = user.getIms();
-Ims firstGroupRef = groupRefList.get(0);
-String value = firstGroupRef.getValue();
-ImsType type = firstGroupRef.getType();
-```
-
-**SET:**
-```
-Ims newIms = new Ims.Builder()
-           .setValue("ims address")
-           .setType(ImsType.AIM)
-           .build();
-List<Ims> ims = new ArrayList<>();
-ims.add(newIms);
-builder.setIms(ims);
-```
-
-### meta
-
-**GET:**
-```
-Meta metaData = user.getMeta();
-Date lastMod =  metaData.getLastModified();
-//...
-```
-
-**SET:**
-```
-// the meta data is set by the OSIAM server
-```
-
-### name
-
-**GET:**
-```
-Name name = user.getName();
-String givenName = name.getGivenName();
-```
-
-**SET:**
-```
-Name newName = new Name.Builder()
-            .setGivenName("givenName")
-            //...
-            .build();
-builder.setName(newName);
-```
-
-### phoneNumbers
-
-**GET:**
-```
-List<PhoneNumber> phoneNumberList = user.getPhoneNumbers();
-PhoneNumber firstPhoneNumber = phoneNumberList.get(0);
-String value = firstPhoneNumber.getValue();
-PhoneNumberType type = firstPhoneNumber.getType();
-```
-
-**SET:**
-```
-PhoneNumber newPhoneNumber = new PhoneNumber.Builder()
-            		.setValue("012345678")
-            		.setType(PhoneNumberType.HOME)
-            		.build();
-List<PhoneNumber> phoneNumbers = new ArrayList<>();
-phoneNumbers.add(newPhoneNumber);
-builder.setPhoneNumbers(phoneNumbers);
-```
-
-### photos
-
-**GET:**
-```
- List<Photo> photoList = user.getPhotos();
-Photo firstPhoto = photoList.get(0);
-String value = firstPhoto.getValue();
-PhotoType type = firstPhoto.getType();
-```
-
-**SET:**
-```
-Photo newPhoto = new Photo.Builder()
-            .setValue("http://www.exampleMe.html/myPhoto.jpg")
-            .setType(PhotoType.PHOTO)
-            .build();
-List<Photo> photos = new ArrayList<>();
-photos.add(newPhoto);
-builder.setPhotos(photos);
-```
-
-### roles
-
-**GET:**
-```
-List<Role> roleList = user.getRoles();
-Role firstRole = roleList.get(0);
-String value = firstRole.getValue();
-```
-
-**SET:**
-```
-Role newRole = new Role.Builder()
-            	.setValue("example Student")
-            	.build();
-List<Role> roles = new ArrayList<>();
-roles.add(newRole);
-builder.setRoles(roles);
 ```
 
 ### x509Certificates
