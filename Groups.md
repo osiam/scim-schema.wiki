@@ -46,6 +46,7 @@ String displayName = group.getDisplayName();
 **SET:**
 ```
 builder = new Group.Builder("displayName");
+```
 
 ### externalId
 
