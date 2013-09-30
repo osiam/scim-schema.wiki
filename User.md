@@ -63,7 +63,7 @@ addresses.add(newAddress);
 builder.setAddresses(addresses);
 ```
 
-The possible Address Types are
+The possible AddressType`s are
 
 > WORK, HOME, OTHER
 
@@ -161,6 +161,10 @@ groups.add(newGroupRef);
 builder.setGroups(groups);
 ```
 
+The possible GroupRefType`s are
+
+> DIRECT, INDIRECT
+
 ### id
 
 The id is automatic given by the OSIAM Server at the Moment the User is created.
@@ -193,6 +197,11 @@ ims.add(newIms);
 builder.setIms(ims);
 ```
 
+
+The possible ImsType`s are
+
+> AIM, GTALK, ICQ, XMPP, MSN, SKYPE, QQ, YAHOO
+
 ### locale
 
 **GET:**
@@ -204,7 +213,6 @@ String local = user.getLocale();
 ```
 builder.setLocale("local");
 ```
-
 
 ### meta
 
@@ -283,6 +291,10 @@ phoneNumbers.add(newPhoneNumber);
 builder.setPhoneNumbers(phoneNumbers);
 ```
 
+The possible PhoneNumberType`s are
+
+> WORK, HOME, MOBILE, FAX, PAGER, OTHER
+
 ### photos
 
 **GET:**
@@ -303,6 +315,10 @@ List<Photo> photos = new ArrayList<>();
 photos.add(newPhoto);
 builder.setPhotos(photos);
 ```
+
+The possible PhotoType`s are
+
+> PHOTO, THUMBNAIL
 
 ### preferredLanguage
 
