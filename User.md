@@ -1,4 +1,11 @@
 A org.osiam.resources.scim **User** Object holds all relevant data from a User.
+
+At this wiki we only document the getter and setter of the single attributes.
+For a explanation about the "meaning" of the single fields please have a look at the [documentation](http://www.simplecloud.info/specs/draft-scim-core-schema-01.html#user-resource) of [System for Cross-domain Identity Management](http://www.simplecloud.info/)
+
+
+### Getting and Setting of Attributes
+
 A User can be build by using his Builder
 
 ```
@@ -23,9 +30,7 @@ User.Builder builder;
 
 object to explain all setter.
 
-### Activ
-
-Shows or sets if the actual User is active. Like this you don't have to delete a User which is not active anymore.
+### active
 
 **GET:**
 ```
@@ -37,10 +42,7 @@ boolean isActiv = user.isActive();
 builder.setActive(true);
 ```
 
-### Address
-
-Address List of the actual User
-
+### addresses
 
 **GET:**
 ```
@@ -65,11 +67,11 @@ The possible Address Types are
 
 > WORK, HOME, OTHER
 
-### DisplayName
+### displayName
 
 **GET:**
 ```
-user.getDisplayName();
+String displayName = user.getDisplayName();
 ```
 
 **SET:**
@@ -77,7 +79,7 @@ user.getDisplayName();
 builder.setDisplayName("example DisplayName");
 ```
 
-### Emails
+### emails
 
 **GET:**
 ```
@@ -102,7 +104,7 @@ The possible Email Types are
 
 > WORK, HOME, OTHER
 
-### Entitlement
+### entitlements
 
 **GET:**
 ```
@@ -123,6 +125,190 @@ List<Entitlement> entitlements = new ArrayList<>();
 entitlements.add(newEntitlement);
 builder.setEntitlements(entitlements);
 ```
+
+### externalId
+
+Used to be able to match the OSIAM User with a User in a external System.
+
+**GET:**
+```
+String externalId = user.getExternalId();
+```
+
+**SET:**
+```
+builder.setExternalId("external ID");
+```
+
+### id
+
+The id is automatic given by the OSIAM Server at the Moment the User is created.
+The id will be provided as String but is based on a UUID.
+
+**GET:**
+```
+String id = user.getId();
+UUID uuid = UUID.fromString(id);
+```
+
+### locale
+
+**GET:**
+```
+String local = user.getLocale();
+```
+
+**SET:**
+```
+builder.setLocale("local");
+```
+
+### nickName
+
+**GET:**
+```
+String nickName = user.getNickName();
+```
+
+**SET:**
+```
+builder.setNickName("nickName of the User");
+```
+
+### password
+
+**GET:**
+```
+String nullPassword = user.getPassword(); // The password is always null 
+// The OSIAM server will never provide the password from a User
+```
+
+**SET:**
+```
+builder.setPassword("password of the User to be created");
+```
+
+### preferredLanguage
+
+**GET:**
+```
+String preferredLanguage = user.getPreferredLanguage();
+```
+
+**SET:**
+```
+builder.setPreferredLanguage("en");
+```
+
+### profileUrl
+
+**GET:**
+```
+String profileUrl = user.getProfileUrl();
+```
+
+**SET:**
+```
+builder.setProfileUrl("http://www.myProfile.com");
+```
+
+### timezone
+
+**GET:**
+```
+String timezone = user.getTimezone();
+```
+
+**SET:**
+```
+builder.setTimezone("America/Los_Angeles");
+```
+
+### title
+
+**GET:**
+```
+String title = user.getTitle();
+```
+
+**SET:**
+```
+builder.setTitle("Chief of Chiefs");
+```
+
+### userName
+
+**GET:**
+```
+String userName = user.getUserName();
+```
+
+**SET:**
+```
+builder = new User.Builder("userName");
+```
+
+### userType
+
+**GET:**
+```
+String userType = user.getUserType();
+```
+
+**SET:**
+```
+builder.setUserType("type of the User");
+```
+
+### groups
+The getGroups() method provides a List of Group id's where the actual User is a member of.
+With this group id you can get the group you need from the OSIAM Server
+
+**GET:**
+```
+List<GroupRef> groupRefList = user.getGroups();
+GroupRef firstGroupRef = groupRefList.get(0);
+String value = firstGroupRef.getValue();
+UUID groupId = UUID.fromString(value);
+GroupRefType type = firstGroupRef.getType();
+//...
+```
+
+**SET:**
+```
+GroupRef newGroupRef = new GroupRef.Builder()
+            .setValue("<uuid_from_a_group_where_the_User_is_a_member>")
+            .build();
+List<GroupRef> groups = new ArrayList<>();
+groups.add(newGroupRef);
+builder.setGroups(groups);
+```
+
+### 
+
+**GET:**
+```
+
+```
+
+**SET:**
+```
+
+```
+
+### 
+
+**GET:**
+```
+
+```
+
+**SET:**
+```
+
+```
+
+### 
 
 **GET:**
 ```
