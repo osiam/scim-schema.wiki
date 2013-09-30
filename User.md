@@ -87,7 +87,6 @@ List<Email> emailList = user.getEmails();
      Email firstEmail = emailList.get(0);
      String value = firstEmail.getValue();
      EmailType type = firstEmail.getType();
-     //...
 ```
 
 **SET:**
@@ -112,7 +111,6 @@ List<Entitlement> EntitlementlList = user.getEntitlements();
 Entitlement firstEntitlement = EntitlementlList.get(0);
 String value = firstEntitlement.getValue();
 String type = firstEntitlement.getType();
-//...
 ```
 
 **SET:**
@@ -271,7 +269,6 @@ GroupRef firstGroupRef = groupRefList.get(0);
 String value = firstGroupRef.getValue();
 UUID groupId = UUID.fromString(value);
 GroupRefType type = firstGroupRef.getType();
-//...
 ```
 
 **SET:**
@@ -292,7 +289,6 @@ List<Ims> groupRefList = user.getIms();
 Ims firstGroupRef = groupRefList.get(0);
 String value = firstGroupRef.getValue();
 ImsType type = firstGroupRef.getType();
-//...
 ```
 
 **SET:**
@@ -326,7 +322,6 @@ Date lastMod =  metaData.getLastModified();
 ```
 Name name = user.getName();
 String givenName = name.getGivenName();
-//...
 ```
 
 **SET:**
@@ -338,79 +333,72 @@ Name newName = new Name.Builder()
 builder.setName(newName);
 ```
 
-### 
+### phoneNumbers
 
 **GET:**
 ```
+List<PhoneNumber> phoneNumberList = user.getPhoneNumbers();
+PhoneNumber firstPhoneNumber = phoneNumberList.get(0);
+String value = firstPhoneNumber.getValue();
+PhoneNumberType type = firstPhoneNumber.getType();
 ```
 
 **SET:**
 ```
-
+PhoneNumber newPhoneNumber = new PhoneNumber.Builder()
+            		.setValue("012345678")
+            		.setType(PhoneNumberType.HOME)
+            		.build();
+List<PhoneNumber> phoneNumbers = new ArrayList<>();
+phoneNumbers.add(newPhoneNumber);
+builder.setPhoneNumbers(phoneNumbers);
 ```
 
-### 
+### photos
 
 **GET:**
 ```
+ List<Photo> photoList = user.getPhotos();
+Photo firstPhoto = photoList.get(0);
+String value = firstPhoto.getValue();
+PhotoType type = firstPhoto.getType();
 ```
 
 **SET:**
 ```
-
+Photo newPhoto = new Photo.Builder()
+            .setValue("http://www.exampleMe.html/myPhoto.jpg")
+            .setType(PhotoType.PHOTO)
+            .build();
+List<Photo> photos = new ArrayList<>();
+photos.add(newPhoto);
+builder.setPhotos(photos);
 ```
 
-### 
+### roles
 
 **GET:**
 ```
+List<Role> roleList = user.getRoles();
+Role firstRole = roleList.get(0);
+String value = firstRole.getValue();
 ```
 
 **SET:**
 ```
-
+Role newRole = new Role.Builder()
+            	.setValue("example Student")
+            	.build();
+List<Role> roles = new ArrayList<>();
+roles.add(newRole);
+builder.setRoles(roles);
 ```
 
-### 
+### x509Certificates
 
 **GET:**
 ```
-```
-
-**SET:**
-```
-
-```
-
-### 
-
-**GET:**
-```
-```
-
-**SET:**
-```
-
-```
-
-### 
-
-**GET:**
-```
-```
-
-**SET:**
-```
-
-```
-
-### 
-
-**GET:**
-```
-```
-
-**SET:**
-```
-
+List<X509Certificate> certifacteList = user.getX509Certificates();
+X509Certificate firstCertificate = certifacteList.get(0);
+String value = firstCertificate.getValue();
 ```
