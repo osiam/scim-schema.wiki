@@ -4,6 +4,34 @@ At this wiki we only document the getter and setter of the single attributes.
 For a explanation about the "meaning" of the single fields please have a look at the [documentation](http://www.simplecloud.info/specs/draft-scim-core-schema-01.html#user-resource) of [System for Cross-domain Identity Management](http://www.simplecloud.info/)
 
 
+Chapters:
+- [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/User#getting-and-setting-of-attributes)
+- [active](https://github.com/osiam/scim-schema/wiki/User#active)
+- [addresses](https://github.com/osiam/scim-schema/wiki/User#addresses)
+- [displayName](https://github.com/osiam/scim-schema/wiki/User#displayname)
+- [emails](https://github.com/osiam/scim-schema/wiki/User#emails)
+- [entitlements](https://github.com/osiam/scim-schema/wiki/User#entitlements)
+- [externalId](https://github.com/osiam/scim-schema/wiki/User#externalid)
+- [groups](https://github.com/osiam/scim-schema/wiki/User#groups)
+- [id](https://github.com/osiam/scim-schema/wiki/User#id)
+- [ims](https://github.com/osiam/scim-schema/wiki/User#ims)
+- [locale](https://github.com/osiam/scim-schema/wiki/User#locale)
+- [meta](https://github.com/osiam/scim-schema/wiki/User#meta)
+- [name](https://github.com/osiam/scim-schema/wiki/User#name)
+- [nickName](https://github.com/osiam/scim-schema/wiki/User#nickname)
+- [password](https://github.com/osiam/scim-schema/wiki/User#password)
+- [phoneNumbers](https://github.com/osiam/scim-schema/wiki/User#phonenumbers)
+- [photos](https://github.com/osiam/scim-schema/wiki/User#photos)
+- [preferredLanguage](https://github.com/osiam/scim-schema/wiki/User#preferredlanguage)
+- [profileUrl](https://github.com/osiam/scim-schema/wiki/User#profileurl)
+- [roles](https://github.com/osiam/scim-schema/wiki/User#roles)
+- [timezone](https://github.com/osiam/scim-schema/wiki/User#timezone)
+- [title](https://github.com/osiam/scim-schema/wiki/User#title)
+- [userName](https://github.com/osiam/scim-schema/wiki/User#username)
+- [userType](https://github.com/osiam/scim-schema/wiki/User#usertype)
+- [x509Certificates](https://github.com/osiam/scim-schema/wiki/User#x509certificates)
+
+
 ### Getting and Setting of Attributes
 
 A User can be build by using his Builder
