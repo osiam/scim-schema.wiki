@@ -6,6 +6,8 @@ For a explanation about the "meaning" of the single fields please have a look at
 
 Chapters:
 - [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/User#getting-and-setting-of-attributes)
+
+Attributes
 - [active](https://github.com/osiam/scim-schema/wiki/User#active)
 - [addresses](https://github.com/osiam/scim-schema/wiki/User#addresses)
 - [displayName](https://github.com/osiam/scim-schema/wiki/User#displayname)
