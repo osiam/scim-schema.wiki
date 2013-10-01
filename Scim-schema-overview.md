@@ -1,4 +1,4 @@
-The OSIAM scim schema provide you a scim conform User and Group Object.
+The OSIAM scim schema provide you a [scim](http://www.simplecloud.info/) conform User and Group Object.
 
 These Objects are used by the [OSIAM Server](https://github.com/osiam/server) to get and to provide any User or Group Data.
 
