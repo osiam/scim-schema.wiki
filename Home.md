@@ -7,7 +7,8 @@ This is the central place for the OSIAM scim schema documentation. For detailed 
 * [integrate the scim schema in your project](https://github.com/osiam/scim-schema/wiki/scim-schema-integration)
 
 ## API documentation
-* [scim schema API documentation](https://github.com/osiam/scim-schema/wiki/Api-documentation)
+### [User](https://github.com/osiam/scim-schema/wiki/User)
+### [Group](https://github.com/osiam/scim-schema/wiki/Groups)
 
 ## related Projects
 * [OSIAM](https://github.com/osiam/server)
