@@ -31,14 +31,16 @@ To explain all getter and setter we use a
 Group group;
 ```
 
-object to explain all getter and a 
+object to explain all getter
+
+A 
 
 
 ```
 Group.Builder builder;
 ```
 
-object to explain all setter.
+object is used to explain all setter.
 
 ### displayName
 
