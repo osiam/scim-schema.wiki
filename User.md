@@ -51,14 +51,16 @@ To explain all getter and setter we use a
 User user;
 ```
 
-object to explain all getter and a 
+object to explain all getter.
+
+A 
 
 
 ```
 User.Builder builder;
 ```
 
-object to explain all setter.
+object is used to explain all setter.
 
 ### active
 
@@ -184,7 +186,7 @@ GroupRefType type = firstGroupRef.getType();
 **SET:**
 ```
 GroupRef newGroupRef = new GroupRef.Builder()
-            .setValue("<uuid_from_a_group_where_the_User_is_a_member>")
+            .setValue(<uuid_from_a_group_where_the_User_is_a_member>)
             .build();
 List<GroupRef> groups = new ArrayList<>();
 groups.add(newGroupRef);
@@ -448,4 +450,14 @@ builder.setUserType("type of the User");
 List<X509Certificate> certifacteList = user.getX509Certificates();
 X509Certificate firstCertificate = certifacteList.get(0);
 String value = firstCertificate.getValue();
+```
+
+**SET:**
+```
+X509Certificate newX509Certificate = new X509Certificate.Builder()
+            	.setValue(<ENCODED_CERTIFICATE>)
+            	.build();
+List<X509Certificate> x509Certificates = new ArrayList<>();
+x509Certificates.add(newX509Certificate);
+builder.setX509Certificates(x509Certificates);
 ```
