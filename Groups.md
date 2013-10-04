@@ -1,7 +1,7 @@
 A org.osiam.resources.scim **Group** Object holds all relevant data from a Group.
 
 At this wiki we only document the getter and setter of the single attributes.
-For a explanation about the "meaning" of the single fields please have a look at the [documentation](http://www.simplecloud.info/specs/draft-scim-core-schema-01.html#group-resource) of [System for Cross-domain Identity Management](http://www.simplecloud.info/)
+For a explanation about the "meaning" of the single fields please have a look at the [documentation](http://tools.ietf.org/html/draft-ietf-scim-core-schema-02#section-8) of [System for Cross-domain Identity Management](http://tools.ietf.org/html/draft-ietf-scim-core-schema-02)
 
 
 Chapters:
