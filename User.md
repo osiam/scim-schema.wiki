@@ -66,7 +66,7 @@ object is used to explain all setter.
 
 **GET:**
 ```
-boolean isActiv = user.isActive();
+boolean isActive = user.isActive();
 ```
 
 **SET:**
@@ -95,7 +95,7 @@ addresses.add(newAddress);
 builder.setAddresses(addresses);
 ```
 
-The possible AddressType`s are
+The possible AddressTypes are
 
 > WORK, HOME, OTHER
 
@@ -171,7 +171,7 @@ builder.setExternalId("external ID");
 ```
 
 ### groups
-The getGroups() method provides a List of Group id's where the actual User is a member of.
+The getGroups() method provides a List of Group ids where the actual User is a member of.
 With this group id you can get the group you need from the OSIAM Server
 
 **GET:**
@@ -193,7 +193,7 @@ groups.add(newGroupRef);
 builder.setGroups(groups);
 ```
 
-The possible GroupRefType`s are
+The possible GroupRefTypes are
 
 > DIRECT, INDIRECT
 
@@ -230,7 +230,7 @@ builder.setIms(ims);
 ```
 
 
-The possible ImsType`s are
+The possible ImsTypes are
 
 > AIM, GTALK, ICQ, XMPP, MSN, SKYPE, QQ, YAHOO
 
@@ -323,7 +323,7 @@ phoneNumbers.add(newPhoneNumber);
 builder.setPhoneNumbers(phoneNumbers);
 ```
 
-The possible PhoneNumberType`s are
+The possible PhoneNumberTypes are
 
 > WORK, HOME, MOBILE, FAX, PAGER, OTHER
 
@@ -348,7 +348,7 @@ photos.add(newPhoto);
 builder.setPhotos(photos);
 ```
 
-The possible PhotoType`s are
+The possible PhotoTypes are
 
 > PHOTO, THUMBNAIL
 
