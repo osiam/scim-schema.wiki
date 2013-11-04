@@ -32,7 +32,6 @@ Attributes
 - [userName](https://github.com/osiam/scim-schema/wiki/User#username)
 - [userType](https://github.com/osiam/scim-schema/wiki/User#usertype)
 - [x509Certificates](https://github.com/osiam/scim-schema/wiki/User#x509certificates)
-
 - [Extensions](https://github.com/osiam/scim-schema/wiki/User#extensions)
 
 ### Getting and Setting of Attributes
