@@ -466,7 +466,9 @@ builder.setX509Certificates(x509Certificates);
 
 ### Extensions
 
-It is possible for a User to have user defined extended fields
+If the core fields from scim are not sufficent for your use case, you can define extended fields for a User. These collections of user defnied fields are called extensions. Extensions are simple key-value-pairs which are identified by a unique URN. At this time only String-typed values are supported.
+
+Extensions are fully supported on [OSIAM Server](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension).
 
 **Create an extension**
 
@@ -480,14 +482,24 @@ extensionData.put("married", "true");
 Extension extension = new Extension("urn:org.osiam.extensions:Test:1.0", extensionData);
 ```
 
-**Retrieve an extension and get the value of a Field**
+**Add an extension to a user**
 ```
-Extension extension = existingUser.getExtension("urn:org.osiam.extensions:Test:1.0");
+User user = new User.Builder("userName")
+        .addExtension("urn:org.osiam.extensions:Test:1.0", extension)
+        .build();
+```
+
+**Retrieve an extension from a user**
+```
+Extension extension = user.getExtension("urn:org.osiam.extensions:Test:1.0");
+```
+
+**Get the value of a Field**
+```
 String fieldValue = extension.getField("newsletter");
 ```
 
-**Retrieve an extension and change the value of a Field**
+**Change the value of a Field**
 ```
-Extension extension = existingUser.getExtension("urn:org.osiam.extensions:Test:1.0");
 extension.setField("newsletter", "true");
 ```
