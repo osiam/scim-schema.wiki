@@ -33,6 +33,8 @@ Attributes
 - [userType](https://github.com/osiam/scim-schema/wiki/User#usertype)
 - [x509Certificates](https://github.com/osiam/scim-schema/wiki/User#x509certificates)
 
+Extensions
+- [Overview](https://github.com/osiam/scim-schema/wiki/User#extensions)
 
 ### Getting and Setting of Attributes
 
@@ -460,4 +462,32 @@ X509Certificate newX509Certificate = new X509Certificate.Builder()
 List<X509Certificate> x509Certificates = new ArrayList<>();
 x509Certificates.add(newX509Certificate);
 builder.setX509Certificates(x509Certificates);
+```
+
+### Extensions
+
+It is possible for a User to have user defined extended fields
+
+**Create an extension**
+
+```
+Map<String, String> extensionData = new HashMap<>();
+extensionData.put("gender", "male");
+extensionData.put("size", "1,78 cm");
+extensionData.put("birth", "Wed Oct 30 16:54:00 CET 1985");
+extensionData.put("newsletter", "false");
+extensionData.put("married", "true");
+Extension extension = new Extension("urn:org.osiam.extensions:Test:1.0", extensionData);
+```
+
+**Retrieve an extension and get the value of a Field**
+```
+Extension extension = existingUser.getExtension("urn:org.osiam.extensions:Test:1.0");
+String fieldValue = extension.getField("newsletter");
+```
+
+**Retrieve an extension and change the value of a Field**
+```
+Extension extension = existingUser.getExtension("urn:org.osiam.extensions:Test:1.0");
+extension.setField("newsletter", "true");
 ```
