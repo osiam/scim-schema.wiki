@@ -494,6 +494,13 @@ User user = new User.Builder("userName")
 Extension extension = user.getExtension("urn:org.osiam.extensions:Test:1.0");
 ```
 
+**Check presence of a field**
+```
+if(extension.isFieldPresent("newsletter")) {
+    // do something with field
+}
+```
+
 **Get the value of a Field**
 ```
 String fieldValue = extension.getField("newsletter");
