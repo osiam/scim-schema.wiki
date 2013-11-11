@@ -503,6 +503,17 @@ if(extension.isFieldPresent("newsletter")) {
 ```
 
 **Get the value of a Field**
+
+If a field does not exist a NoSuchElementException Exception will be thrown.
+
+```
+try{
+      extension.getField("nonExistingField", ExtensionFieldType.STRING);
+}catch(NoSuchElementException e){
+      //TODO something
+}
+```
+
 ```
 String stringValue = extension.getField("gender", ExtensionFieldType.STRING);
 BigDecimal decimalValue = extension.getField("size", ExtensionFieldType.DECIMAL);
