@@ -477,7 +477,7 @@ extension.addOrUpdateField("gender", "male");
 extension.addOrUpdateField("size", new BigDecimal(1.78));
 extension.addOrUpdateField("numberChildren", BigInteger.valueOf(2));
 DateTimeFormatter dateTimeFormatter = ISODateTimeFormat.dateTime().withZoneUTC();
-Date birthDay = new Date(dateTimeFormatter.parseDateTime("Wed Oct 30 16:54:00 CET 1985").getMillis());
+Date birthDay = new Date(dateTimeFormatter.parseDateTime("2008-01-23T04:56:22.000Z").getMillis());
 extension.addOrUpdateField("birth", birthDay);
 extension.addOrUpdateField("newsletter", true);
 extension.addOrUpdateField("married", true);
