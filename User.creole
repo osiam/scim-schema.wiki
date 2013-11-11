@@ -464,26 +464,29 @@ builder.setX509Certificates(x509Certificates);
 
 ### Extensions
 
-If the core fields from scim are not sufficent for your use case, you can define extended fields for a User. These collections of user defnied fields are called extensions. Extensions are simple key-value-pairs which are identified by a unique URN. At this time only String-typed values are supported.
+If the core fields from scim are not sufficent for your use case, you can define extended fields for a User. These collections of user defnied fields are called extensions. Extensions are simple key-value-pairs which are identified by a unique URN. 
 
 Extensions are fully supported on [OSIAM Server](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension).
 
 **Create an extension**
 
 ```
-Map<String, String> extensionData = new HashMap<>();
-extensionData.put("gender", "male");
-extensionData.put("size", "1,78 cm");
-extensionData.put("birth", "Wed Oct 30 16:54:00 CET 1985");
-extensionData.put("newsletter", "false");
-extensionData.put("married", "true");
-Extension extension = new Extension("urn:org.osiam.extensions:Test:1.0", extensionData);
+String extensionUri = "urn:org.osiam.extensions:Test:1.0";
+Extension extension = new Extension(extensionUri);
+extension.addOrUpdateField("gender", "male");
+extension.addOrUpdateField("size", new BigDecimal(1.78));
+extension.addOrUpdateField("numberChildren", BigInteger.valueOf(2));
+DateTimeFormatter dateTimeFormatter = ISODateTimeFormat.dateTime().withZoneUTC();
+Date birthDay = new Date(dateTimeFormatter.parseDateTime("Wed Oct 30 16:54:00 CET 1985").getMillis());
+extension.addOrUpdateField("birth", birthDay);
+extension.addOrUpdateField("newsletter", true);
+extension.addOrUpdateField("married", true);
 ```
 
 **Add an extension to a user**
 ```
 User user = new User.Builder("userName")
-        .addExtension("urn:org.osiam.extensions:Test:1.0", extension)
+        .addExtension(extension)
         .build();
 ```
 
@@ -501,10 +504,15 @@ if(extension.isFieldPresent("newsletter")) {
 
 **Get the value of a Field**
 ```
-String fieldValue = extension.getField("newsletter");
+String stringValue = extension.getField("gender", ExtensionFieldType.STRING);
+BigDecimal decimalValue = extension.getField("size", ExtensionFieldType.DECIMAL);
+BigInteger integerValue = extension.getField("numberChildren", ExtensionFieldType.INTEGER);
+Date dateValue = extension.getField("birth", ExtensionFieldType.DATE_TIME);
+Boolean boolValue = extension.getField("newsletter", ExtensionFieldType.BOOLEAN);
+URI uriValue = extension.getField("homepage", ExtensionFieldType.REFERENCE);
 ```
 
 **Change the value of a Field**
 ```
-extension.setField("newsletter", "true");
+extension.addOrUpdateField("newsletter", false);
 ```
