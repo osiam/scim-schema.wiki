@@ -466,7 +466,8 @@ builder.setX509Certificates(x509Certificates);
 
 If the core fields from scim are not sufficent for your use case, you can define extended fields for a User. These collections of user defnied fields are called extensions. Extensions are simple key-value-pairs which are identified by a unique URN. 
 
-Extensions are fully supported on [OSIAM Server](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension).
+Extensions are fully supported on OSIAM Server. 
+If the scim schema is used together with the OSIAM Server the extension need to be [configured](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension) before the can be used. 
 
 **Create an extension**
 
@@ -480,7 +481,6 @@ DateTimeFormatter dateTimeFormatter = ISODateTimeFormat.dateTime().withZoneUTC()
 Date birthDay = new Date(dateTimeFormatter.parseDateTime("2008-01-23T04:56:22.000Z").getMillis());
 extension.addOrUpdateField("birth", birthDay);
 extension.addOrUpdateField("newsletter", true);
-extension.addOrUpdateField("married", true);
 ```
 
 **Add an extension to a user**
@@ -496,6 +496,7 @@ Extension extension = user.getExtension("urn:org.osiam.extensions:Test:1.0");
 ```
 
 **Check presence of a field**
+makes sure that the field is set and not null
 ```
 if(extension.isFieldPresent("newsletter")) {
     // do something with field
@@ -522,6 +523,16 @@ Date dateValue = extension.getField("birth", ExtensionFieldType.DATE_TIME);
 Boolean boolValue = extension.getField("newsletter", ExtensionFieldType.BOOLEAN);
 URI uriValue = extension.getField("homepage", ExtensionFieldType.REFERENCE);
 ```
+
+It is also possible to use the Extension Object to map the value to a other type (if a conversion is possible)
+
+```
+String decimalValue = extension.getField("size", ExtensionFieldType.STRING);
+String integerValue = extension.getField("numberChildren", ExtensionFieldType.STRING);
+String boolValue = extension.getField("newsletter", ExtensionFieldType.STRING);
+String uriValue = extension.getField("homepage", ExtensionFieldType.STRING);
+```
+
 
 **Change the value of a Field**
 ```
