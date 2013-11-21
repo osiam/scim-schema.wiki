@@ -472,13 +472,13 @@ If the scim schema is used together with the OSIAM Server the extension need to 
 **Create an extension**
 
 ```
-String extensionUri = "urn:org.osiam.extensions:Test:1.0";
+String extensionUri = "urn:org.osiam.extensions:Test:1.0"; //unique name of the extension
 Extension extension = new Extension(extensionUri);
 extension.addOrUpdateField("gender", "male");
 extension.addOrUpdateField("size", new BigDecimal(1.78));
 extension.addOrUpdateField("numberChildren", BigInteger.valueOf(2));
 DateTimeFormatter dateTimeFormatter = ISODateTimeFormat.dateTime().withZoneUTC();
-Date birthDay = new Date(dateTimeFormatter.parseDateTime("2008-01-23T04:56:22.000Z").getMillis());
+Date birthDay = new Date(dateTimeFormatter.parseDateTime("1980-01-23T04:56:22.000Z").getMillis());
 extension.addOrUpdateField("birth", birthDay);
 extension.addOrUpdateField("newsletter", true);
 ```
@@ -496,6 +496,7 @@ Extension extension = user.getExtension("urn:org.osiam.extensions:Test:1.0");
 ```
 
 **Check presence of a field**
+
 makes sure that the field is set and not null
 ```
 if(extension.isFieldPresent("newsletter")) {
