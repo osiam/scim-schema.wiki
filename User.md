@@ -464,18 +464,18 @@ builder.setX509Certificates(x509Certificates);
 
 ### Extensions
 
-If the core fields from scim are not sufficent for your use case, you can define extended fields for a User. These collections of user defnied fields are called extensions. Extensions are simple key-value-pairs which are identified by a unique URN. 
+If the core fields from SCIM are not sufficent for your use case, you can define extended fields for a User. These collections of user defnied fields are called extensions. Extensions are simple key-value-pairs which are identified by a unique URN.
 
-Extensions are fully supported on OSIAM Server. 
-If the scim schema is used together with the OSIAM Server the extension need to be [configured](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension) before the can be used. 
+Extensions are fully supported on OSIAM Server.
+If the scim schema is used together with the OSIAM Server the extension need to be [configured](https://github.com/osiam/server/wiki/detailed_reference_installation#configuring-scim-extension) before the can be used.
 
 **Create an extension**
 
 ```
-String extensionUri = "urn:org.osiam.extensions:Test:1.0"; //unique name of the extension
-Extension extension = new Extension(extensionUri);
+String extensionUrn = "urn:org.osiam.extensions:Test:1.0"; // unique urn of the extension
+Extension extension = new Extension(extensionUrn);
 extension.addOrUpdateField("gender", "male");
-extension.addOrUpdateField("size", new BigDecimal(1.78));
+extension.addOrUpdateField("size", BigDecimal.valueOf(1.78));
 extension.addOrUpdateField("numberChildren", BigInteger.valueOf(2));
 DateTimeFormatter dateTimeFormatter = ISODateTimeFormat.dateTime().withZoneUTC();
 Date birthDay = new Date(dateTimeFormatter.parseDateTime("1980-01-23T04:56:22.000Z").getMillis());
@@ -516,6 +516,8 @@ try{
 }
 ```
 
+Otherwise you can get the value of a field like this:
+
 ```
 String stringValue = extension.getField("gender", ExtensionFieldType.STRING);
 BigDecimal decimalValue = extension.getField("size", ExtensionFieldType.DECIMAL);
@@ -525,7 +527,7 @@ Boolean boolValue = extension.getField("newsletter", ExtensionFieldType.BOOLEAN)
 URI uriValue = extension.getField("homepage", ExtensionFieldType.REFERENCE);
 ```
 
-It is also possible to use the Extension Object to map the value to a other type (if a conversion is possible)
+It is also possible to use the Extension Object to map the value to another type (if a conversion is possible)
 
 ```
 String decimalValue = extension.getField("size", ExtensionFieldType.STRING);
@@ -533,7 +535,6 @@ String integerValue = extension.getField("numberChildren", ExtensionFieldType.ST
 String boolValue = extension.getField("newsletter", ExtensionFieldType.STRING);
 String uriValue = extension.getField("homepage", ExtensionFieldType.STRING);
 ```
-
 
 **Change the value of a Field**
 ```
