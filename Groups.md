@@ -81,6 +81,8 @@ UUID uuid = UUID.fromString(id);
 
 ### members
 
+(MultiValuedAttribute)
+
 The getMembers() method provides a List of member id's. These member can be Users or Groups.
 With this id you can get the user or the group you need from the OSIAM Server
 
@@ -90,7 +92,7 @@ List<Member> groupMembers = group.getMembers();
 Member firstMember = groupMembers.get(0);
 String value = firstMember.getValue();
 UUID id = UUID.fromString(value);
-MemberType type = firstMember.getType();
+Member.Type type = firstMember.getType();
 ```
 
 **SET:**
