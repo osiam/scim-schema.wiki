@@ -15,7 +15,7 @@ Chapters:
   - [entitlements](https://github.com/osiam/scim-schema/wiki/User#wiki-entitlements)
   - [externalId](https://github.com/osiam/scim-schema/wiki/User#wiki-externalid)
   - [groups](https://github.com/osiam/scim-schema/wiki/User#wiki-groups)
-  - [id](hhttps://github.com/osiam/scim-schema/wiki/User#wiki-id)
+  - [id](https://github.com/osiam/scim-schema/wiki/User#wiki-id)
   - [ims](https://github.com/osiam/scim-schema/wiki/User#wiki-ims)
   - [locale](https://github.com/osiam/scim-schema/wiki/User#wiki-locale)
   - [meta](https://github.com/osiam/scim-schema/wiki/User#wiki-meta)
