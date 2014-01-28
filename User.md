@@ -5,7 +5,9 @@ For a explanation about the "meaning" of the single fields please have a look at
 
 
 Chapters:
-- [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/User#getting-and-setting-of-attributes)
+- [Getting and Setting of Attributes](https://github.com/osiam/scim-schema/wiki/User#wiki-getting-and-setting-of-attributes)
+
+Attribute Types
 
 Attributes
 - [active](https://github.com/osiam/scim-schema/wiki/User#active)
@@ -34,7 +36,7 @@ Attributes
 - [x509Certificates](https://github.com/osiam/scim-schema/wiki/User#x509certificates)
 - [Extensions](https://github.com/osiam/scim-schema/wiki/User#extensions)
 
-### Getting and Setting of Attributes
+## Getting and Setting of Attributes
 
 A User can be build by using his Builder
 
@@ -62,6 +64,19 @@ User.Builder builder;
 
 object is used to explain all setter.
 
+## Attribute Types
+
+Many multi valued attributes can have a specific type e.g. HOME, OTHER, ICQ.
+
+The OSIAM scim schema provides the canonical in a easy way to use but also custom types are possible.
+
+```
+Email.Type canonicalType = Email.Type.WORK;
+Email.Type customType = new Email.Type("custom");
+```
+
+## Attributes
+
 ### active
 
 **GET:**
@@ -76,12 +91,14 @@ builder.setActive(true);
 
 ### addresses
 
+(MultiValuedAttribute)
+
 **GET:**
 ```
 List<Address> addressList = user.getAddresses();
       Address firstAddress = addressList.get(0);
       String country = firstAddress.getCountry();
-      AddressType type = firstAddress.getType();
+      Address.Type type = firstAddress.getType();
       //...
 ```
 
@@ -89,13 +106,14 @@ List<Address> addressList = user.getAddresses();
 ```
 Address newAddress = new Address.Builder()
             		.setCountry("example Country")
+            		.setType(Address.Type.HOME)
             		.build();
 List<Address> addresses = new ArrayList<>();
 addresses.add(newAddress);
 builder.setAddresses(addresses);
 ```
 
-The possible AddressTypes are
+The canonical Address.Types are
 
 > WORK, HOME, OTHER
 
@@ -113,48 +131,55 @@ builder.setDisplayName("example DisplayName");
 
 ### emails
 
+(MultiValuedAttribute)
+
 **GET:**
 ```
 List<Email> emailList = user.getEmails();
      Email firstEmail = emailList.get(0);
      String value = firstEmail.getValue();
-     EmailType type = firstEmail.getType();
+     Email.Type type = firstEmail.getType();
 ```
 
 **SET:**
 ```
 Email newEmail = new Email.Builder()
             .setValue("max@example.com")
+            .setType(Email.Type.WORK)
             .build();
 List<Email> emails = new ArrayList<>();
 emails.add(newEmail);
 builder.setEmails(emails);
 ```
 
-The possible Email Types are
+The canonical Email.Types are
 
 > WORK, HOME, OTHER
 
 ### entitlements
+
+(MultiValuedAttribute)
 
 **GET:**
 ```
 List<Entitlement> EntitlementlList = user.getEntitlements();
 Entitlement firstEntitlement = EntitlementlList.get(0);
 String value = firstEntitlement.getValue();
-String type = firstEntitlement.getType();
+Entitlement.Type type = firstEntitlement.getType();
 ```
 
 **SET:**
 ```
 Entitlement newEntitlement = new Entitlement.Builder()
             	.setValue("your Entitlement")
-            	.setType("your Type")
+            	.setType(new Entitlement.Type("your Type"))
             	.build();
 List<Entitlement> entitlements = new ArrayList<>();
 entitlements.add(newEntitlement);
 builder.setEntitlements(entitlements);
 ```
+
+The entitlement has no canonical types.
 
 ### externalId
 
@@ -171,6 +196,9 @@ builder.setExternalId("external ID");
 ```
 
 ### groups
+
+(MultiValuedAttribute)
+
 The getGroups() method provides a List of Group ids where the actual User is a member of.
 With this group id you can get the group you need from the OSIAM Server
 
@@ -180,7 +208,7 @@ List<GroupRef> groupRefList = user.getGroups();
 GroupRef firstGroupRef = groupRefList.get(0);
 String value = firstGroupRef.getValue();
 UUID groupId = UUID.fromString(value);
-GroupRefType type = firstGroupRef.getType();
+GroupRef.Type type = firstGroupRef.getType();
 ```
 
 **SET:**
@@ -193,7 +221,7 @@ groups.add(newGroupRef);
 builder.setGroups(groups);
 ```
 
-The possible GroupRefTypes are
+The canonical GroupRef.Types are (The will only be set by the OSIAM server):
 
 > DIRECT, INDIRECT
 
@@ -210,19 +238,21 @@ UUID uuid = UUID.fromString(id);
 
 ### ims
 
+(MultiValuedAttribute)
+
 **GET:**
 ```
 List<Ims> groupRefList = user.getIms();
 Ims firstGroupRef = groupRefList.get(0);
 String value = firstGroupRef.getValue();
-ImsType type = firstGroupRef.getType();
+Ims.Type type = firstGroupRef.getType();
 ```
 
 **SET:**
 ```
 Ims newIms = new Ims.Builder()
            .setValue("ims address")
-           .setType(ImsType.AIM)
+           .setType(Ims.Type.AIM)
            .build();
 List<Ims> ims = new ArrayList<>();
 ims.add(newIms);
@@ -230,7 +260,7 @@ builder.setIms(ims);
 ```
 
 
-The possible ImsTypes are
+The canonical ImsTypes are
 
 > AIM, GTALK, ICQ, XMPP, MSN, SKYPE, QQ, YAHOO
 
@@ -304,51 +334,55 @@ builder.setPassword("password of the User to be created");
 
 ### phoneNumbers
 
+(MultiValuedAttribute)
+
 **GET:**
 ```
 List<PhoneNumber> phoneNumberList = user.getPhoneNumbers();
 PhoneNumber firstPhoneNumber = phoneNumberList.get(0);
 String value = firstPhoneNumber.getValue();
-PhoneNumberType type = firstPhoneNumber.getType();
+PhoneNumber.Type type = firstPhoneNumber.getType();
 ```
 
 **SET:**
 ```
 PhoneNumber newPhoneNumber = new PhoneNumber.Builder()
             		.setValue("012345678")
-            		.setType(PhoneNumberType.HOME)
+            		.setType(PhoneNumber.Type.HOME)
             		.build();
 List<PhoneNumber> phoneNumbers = new ArrayList<>();
 phoneNumbers.add(newPhoneNumber);
 builder.setPhoneNumbers(phoneNumbers);
 ```
 
-The possible PhoneNumberTypes are
+The canonical PhoneNumber.Types are
 
 > WORK, HOME, MOBILE, FAX, PAGER, OTHER
 
 ### photos
+
+(MultiValuedAttribute)
 
 **GET:**
 ```
  List<Photo> photoList = user.getPhotos();
 Photo firstPhoto = photoList.get(0);
 String value = firstPhoto.getValue();
-PhotoType type = firstPhoto.getType();
+Photo.Type type = firstPhoto.getType();
 ```
 
 **SET:**
 ```
 Photo newPhoto = new Photo.Builder()
             .setValue("http://www.exampleMe.html/myPhoto.jpg")
-            .setType(PhotoType.PHOTO)
+            .setType(Photo.Type.PHOTO)
             .build();
 List<Photo> photos = new ArrayList<>();
 photos.add(newPhoto);
 builder.setPhotos(photos);
 ```
 
-The possible PhotoTypes are
+The canonical Photo.Types are
 
 > PHOTO, THUMBNAIL
 
@@ -377,6 +411,8 @@ builder.setProfileUrl("http://www.myProfile.com");
 ```
 
 ### roles
+
+(MultiValuedAttribute)
 
 **GET:**
 ```
@@ -444,6 +480,8 @@ builder.setUserType("type of the User");
 ```
 
 ### x509Certificates
+
+(MultiValuedAttribute)
 
 **GET:**
 ```
