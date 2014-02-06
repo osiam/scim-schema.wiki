@@ -10,7 +10,8 @@ This is the central place for the OSIAM scim schema documentation. For detailed 
 ### [User](https://github.com/osiam/scim-schema/wiki/User)
 ### [Group](https://github.com/osiam/scim-schema/wiki/Groups)
 
-## Migration
+## [Migration](https://github.com/osiam/scim-schema/wiki/Migration)
+
 
 ## related Projects
 * [OSIAM](https://github.com/osiam/server)
