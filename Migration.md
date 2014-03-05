@@ -1,3 +1,7 @@
+## from release 0.38 to 0.39
+* Deprecated `getAllExtensions()` in `User` class, please use getExtensions
+* Deprecated `getAllFields()` in `Extension` class, please use getFields
+
 ## from release 0.37 to 0.38
 * Add UpdateUser and UpdateGroup
 * User/Group: Change from setSchema(Set<String> schemas) to addSchema(String schema)
