@@ -366,10 +366,14 @@ The canonical PhoneNumber.Types are
  List<Photo> photoList = user.getPhotos();
 Photo firstPhoto = photoList.get(0);
 PhotoValueType valueType = firstPhoto.getValueType();
-URI uri = firstPhoto.getValueAsURI();
-ImageDataURI imageUri = firstPhoto.getValueAsImageDataURI();
-InputStream inputStream = imageUri.getAsInputStream()
-URI uri02 = imageUri.getAsURI()
+if(valueType == PhotoValueType.URI){
+  URI uri = firstPhoto.getValueAsURI();
+}
+if(valueType == PhotoValueType.IMAGE_DATA_URI){
+  ImageDataURI imageUri = firstPhoto.getValueAsImageDataURI();
+  InputStream inputStream = imageUri.getAsInputStream()
+  URI uri02 = imageUri.getAsURI()
+}
 Photo.Type type = firstPhoto.getType();
 ```
 
