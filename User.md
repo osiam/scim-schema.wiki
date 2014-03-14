@@ -365,18 +365,28 @@ The canonical PhoneNumber.Types are
 ```
  List<Photo> photoList = user.getPhotos();
 Photo firstPhoto = photoList.get(0);
-String value = firstPhoto.getValue();
+PhotoValueType valueType = firstPhoto.getValueType();
+URI uri = firstPhoto.getValueAsURI();
+ImageDataURI imageUri = firstPhoto.getValueAsImageDataURI();
+InputStream inputStream = imageUri.getAsInputStream()
+URI uri02 = imageUri.getAsURI()
 Photo.Type type = firstPhoto.getType();
 ```
 
 **SET:**
 ```
+URI uri = new URI("http://www.exampleMe.html/myPhoto.jpg");
 Photo newPhoto = new Photo.Builder()
-            .setValue("http://www.exampleMe.html/myPhoto.jpg")
+            .setValue(uri)
             .setType(Photo.Type.PHOTO)
+            .build();
+ImageDataURI imageUri = new ImageDataURI(getPictureInputStream());
+Photo newPhoto02 = new Photo.Builder()
+            .setValue(imageUri)
             .build();
 List<Photo> photos = new ArrayList<>();
 photos.add(newPhoto);
+photos.add(newPhoto02);
 builder.setPhotos(photos);
 ```
 
