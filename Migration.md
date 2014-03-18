@@ -1,3 +1,6 @@
+## from release 0.39 to 0.40
+* The Photo object takes an URI and an ImageDataURI and not an string anymore.
+
 ## from release 0.38 to 0.39
 * Deprecated `getAllExtensions()` in `User` class, please use getExtensions
 * Deprecated `getAllFields()` in `Extension` class, please use getFields
