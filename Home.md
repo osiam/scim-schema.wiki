@@ -2,6 +2,8 @@
 
 This is the central place for the OSIAM scim schema documentation. For detailed information please have a look in the several sections.
 
+The actual version can be found at [maven central](http://search.maven.org/#search|ga|1|osiam)
+
 ## Cross categories
 * [scim schema Overview](https://github.com/osiam/scim-schema/wiki/scim-schema-overview)
 * [integrate the scim schema in your project](https://github.com/osiam/scim-schema/wiki/scim-schema-integration)
