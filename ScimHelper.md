@@ -1,0 +1,1 @@
+The ScimHelper class contains different static methods that are supposed to help you while the daily work with OSIAM and scim for detailed information about the provided Helper methods please look into the [file](https://github.com/osiam/scim-schema/blob/develop/src/main/java/org/osiam/resources/helper/ScimHelper.java)
