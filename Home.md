@@ -11,6 +11,8 @@ The actual version can be found at [maven central](http://search.maven.org/#sear
 ## API documentation
 ### [User](https://github.com/osiam/scim-schema/wiki/User)
 ### [Group](https://github.com/osiam/scim-schema/wiki/Groups)
+### [Update User](https://github.com/osiam/scim-schema/wiki/UpdateUser)
+### [Update Group](https://github.com/osiam/scim-schema/wiki/UpdateGroups)
 ### [ScimHelper](https://github.com/osiam/scim-schema/wiki/ScimHelper)
   
 ## [Migration](https://github.com/osiam/scim-schema/wiki/Migration)
