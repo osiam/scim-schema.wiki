@@ -545,13 +545,20 @@ User user = new User.Builder("userName")
 ```
 
 **Retrieve an extension from a user**
+
+An extension is only returned by the OSIAM server if any field of this extension has been set. For this it is always a good idea to check if the extension is present in the User object.
+ 
 ```
-Extension extension = user.getExtension("urn:org.osiam.extensions:Test:1.0");
+String urn = "urn:org.osiam.extensions:Test:1.0";
+if (user.isExtensionPresent(urn)) {
+       Extension extension2 = user.getExtension(urn);
+}
 ```
 
 **Check presence of a field**
 
-makes sure that the field is set and not null
+Even if an Extension is returned it can be that an single Field is not present while it is not set. So, also make sure to check if an extensionfield is present before getting it.
+
 ```
 if(extension.isFieldPresent("newsletter")) {
     // do something with field
@@ -564,33 +571,44 @@ If a field does not exist a NoSuchElementException Exception will be thrown.
 
 ```
 try{
-      extension.getField("nonExistingField", ExtensionFieldType.STRING);
+      extension.getFieldAsString("nonExistingField");
 }catch(NoSuchElementException e){
       //TODO something
 }
-```
 
+The exception can be avoided if you check first if the extension field is present like in the following
+```
+if(extension.isFieldPresent("existingField")){
+     BigInteger existingField = extension.getFieldAsInteger("exisitngField");
+}
+```
 Otherwise you can get the value of a field like this:
 
 ```
 String stringValue = extension.getField("gender", ExtensionFieldType.STRING);
+String stringValue02 = extension.getFieldAsString("gender");
 BigDecimal decimalValue = extension.getField("size", ExtensionFieldType.DECIMAL);
+BigDecimal decimalValue02 = extension.getFieldAsDecimal("size");
 BigInteger integerValue = extension.getField("numberChildren", ExtensionFieldType.INTEGER);
+BigInteger integerValue02 = extension.getFieldAsInteger("numberChildren");
 Date dateValue = extension.getField("birth", ExtensionFieldType.DATE_TIME);
+Date dateValue02 = extension.getFieldAsDate("birth");
 Boolean boolValue = extension.getField("newsletter", ExtensionFieldType.BOOLEAN);
+Boolean boolValue02 = extension.getFieldAsBoolean("newsletter");
 URI uriValue = extension.getField("homepage", ExtensionFieldType.REFERENCE);
+URI uriValue02 = extension.getFieldAsReference("homepage");
 ```
 
 It is also possible to use the Extension Object to map the value to another type (if a conversion is possible)
 
 ```
-String decimalValue = extension.getField("size", ExtensionFieldType.STRING);
-String integerValue = extension.getField("numberChildren", ExtensionFieldType.STRING);
-String boolValue = extension.getField("newsletter", ExtensionFieldType.STRING);
-String uriValue = extension.getField("homepage", ExtensionFieldType.STRING);
+String decimalValue = extension.getFieldAsString("size");
+String integerValue = extension.getFieldAsString("numberChildren");
+String boolValue = extension.getFieldAsString("newsletter");
+String uriValue = extension.getFieldAsString("homepage");
 ```
 
 **Change the value of a Field**
 ```
-extension.addOrUpdateField("newsletter", false);
+extension.setField("newsletter", false);
 ```
