@@ -22,7 +22,7 @@ User user = updateUser.getScimConformUpdateUser();
 
 ## Single Attributes
 
-The following actions can be done with MultiValueAttribtues
+The following actions can be done with single attributes
 
 ### update an single attribute
 
