@@ -22,7 +22,9 @@ User user = updateUser.getScimConformUpdateUser();
 
 ## Single Attributes
 
-Single attributes can get a new value with update:
+The following actions can be done with MultiValueAttribtues
+
+### update an single attribute
 
 ```
 updateUserBuilder.updateActive(true)
@@ -31,7 +33,7 @@ updateUserBuilder.updateActive(true)
          .updatePassword("newPassword");
 ```
 
-or be deleted wit delete:
+### delete an single attribute
 
 ```
 updateUserBuilder.deleteNickName()
