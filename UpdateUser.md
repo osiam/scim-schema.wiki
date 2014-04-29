@@ -20,7 +20,7 @@ In case you want to use the scim user directly you can call
 User user = updateUser.getScimConformUpdateUser();
 ```
 
-## single Attributes
+## Single Attributes
 
 Single attributes can get a new value with update:
 
@@ -81,4 +81,20 @@ Address newAddress = getNEwAddress();
 
 updateUserBuilder.updateEmail(oldEmail, newEmail)
          .updateAddress(oldAddress, newAddress);
+```
+
+## Extensions
+
+The following actions can be done with Extension
+
+## delete all Fields of an Extension
+
+```
+updateUserBuilder.deleteExtension(<urn>)
+```
+
+## delete one single Field of an extension
+
+```
+updateUserBuilder.deleteExtensionField(<urn>, <fieldName>)
 ```
