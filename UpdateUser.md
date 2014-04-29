@@ -87,14 +87,24 @@ updateUserBuilder.updateEmail(oldEmail, newEmail)
 
 The following actions can be done with Extension
 
-## delete all Fields of an Extension
+### delete all Fields of an Extension
 
 ```
 updateUserBuilder.deleteExtension(<urn>)
 ```
 
-## delete one single Field of an extension
+### delete one single Field of an extension
 
 ```
 updateUserBuilder.deleteExtensionField(<urn>, <fieldName>)
+```
+
+### update extension fields
+
+```
+Extension extension = new Extension.Builder("urn")
+        .setField("onFieldOfMany", "newValue")
+        .build();
+        
+updateUserBuilder.updateExtension(extension);
 ```
