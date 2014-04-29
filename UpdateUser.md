@@ -12,7 +12,7 @@ UpdateUser updateUser = new UpdateUser.Builder()
 
 If you are using the [connector4java](https://github.com/osiam/connector4java) you can directly use this UpdateUser object.
 
-[osiamConnector.updateUser(<user_id>, updateUser, <accessToken>);](https://github.com/osiam/connector4java/wiki/Working-with-user#update-a-user)
+[osiamConnector.updateUser(user_id, updateUser, accessToken);](https://github.com/osiam/connector4java/wiki/Working-with-user#update-a-user)
 
 In case you want to use the scim user directly you can call
 
