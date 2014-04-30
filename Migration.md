@@ -4,7 +4,7 @@
 
  > Extension extension = new Extension.Builder("urn").setField("fieldName", "value").build();
 
-* The method names in the UpdateUser class from Im and Address has been changed to singular. Please refactor you code e.g. addIm**s**(...) to addIm(...)
+* The method names in the UpdateUser class from Im and Address has been changed to singular. Please refactor you code e.g. addIms(...) to addIm(...)
 
 
 ## from release 0.39 to 0.40
