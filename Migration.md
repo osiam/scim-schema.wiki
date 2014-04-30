@@ -1,4 +1,4 @@
-## from release 41 to 0.42
+## from release 0.41 to 0.42
 
 * Creating an extension follows the builder pattern now. You can create an extension now the following way:
 
