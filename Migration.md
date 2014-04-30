@@ -1,4 +1,4 @@
-## from release 0.40/41 to 0.42
+## from release 41 to 0.42
 
 * Creating an extension follows the builder pattern now. You can create an extension now the following way:
 
@@ -6,6 +6,8 @@
 
 * The method names in the UpdateUser class from Im and Address has been changed to singular. Please refactor you code e.g. addIms(...) to addIm(...)
 
+## from release 0.40 to 0.41
+* No migration needed
 
 ## from release 0.39 to 0.40
 * The Photo object takes an URI and an ImageDataURI and not an string anymore.
