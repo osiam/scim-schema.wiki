@@ -1,3 +1,12 @@
+## from release 0.40/41 to 0.42
+
+* Creating an extension follows the builder pattern now. You can create an extension now the following way:
+
+ > Extension extension = new Extension.Builder("urn").setField("fieldName", "value").build();
+
+* The method names in the UpdateUser class from Im and Address has been changed to singular
+
+
 ## from release 0.39 to 0.40
 * The Photo object takes an URI and an ImageDataURI and not an string anymore.
 
