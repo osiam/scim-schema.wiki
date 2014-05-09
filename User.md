@@ -106,9 +106,7 @@ Address newAddress = new Address.Builder()
             		.setCountry("example Country")
             		.setType(Address.Type.HOME)
             		.build();
-List<Address> addresses = new ArrayList<>();
-addresses.add(newAddress);
-builder.setAddresses(addresses);
+builder.addAddress(newAddress);
 ```
 
 The canonical Address.Types are
@@ -145,9 +143,7 @@ Email newEmail = new Email.Builder()
             .setValue("max@example.com")
             .setType(Email.Type.WORK)
             .build();
-List<Email> emails = new ArrayList<>();
-emails.add(newEmail);
-builder.setEmails(emails);
+builder.addEmails(newEmail);
 ```
 
 The canonical Email.Types are
@@ -172,9 +168,7 @@ Entitlement newEntitlement = new Entitlement.Builder()
             	.setValue("your Entitlement")
             	.setType(new Entitlement.Type("your Type"))
             	.build();
-List<Entitlement> entitlements = new ArrayList<>();
-entitlements.add(newEntitlement);
-builder.setEntitlements(entitlements);
+builder.addEntitlement(newEntitlement);
 ```
 
 The entitlement has no canonical types.
@@ -208,17 +202,6 @@ String value = firstGroupRef.getValue();
 UUID groupId = UUID.fromString(value);
 GroupRef.Type type = firstGroupRef.getType();
 ```
-
-**SET:**
-```
-GroupRef newGroupRef = new GroupRef.Builder()
-            .setValue(<uuid_from_a_group_where_the_User_is_a_member>)
-            .build();
-List<GroupRef> groups = new ArrayList<>();
-groups.add(newGroupRef);
-builder.setGroups(groups);
-```
-
 The canonical GroupRef.Types are (The will only be set by the OSIAM server):
 
 > DIRECT, INDIRECT
@@ -248,13 +231,11 @@ Ims.Type type = firstGroupRef.getType();
 
 **SET:**
 ```
-Ims newIms = new Ims.Builder()
-           .setValue("ims address")
-           .setType(Ims.Type.AIM)
+Im newIm = new Im.Builder()
+           .setValue("im address")
+           .setType(Im.Type.AIM)
            .build();
-List<Ims> ims = new ArrayList<>();
-ims.add(newIms);
-builder.setIms(ims);
+builder.addIms(newIm);
 ```
 
 
@@ -348,9 +329,7 @@ PhoneNumber newPhoneNumber = new PhoneNumber.Builder()
             		.setValue("012345678")
             		.setType(PhoneNumber.Type.HOME)
             		.build();
-List<PhoneNumber> phoneNumbers = new ArrayList<>();
-phoneNumbers.add(newPhoneNumber);
-builder.setPhoneNumbers(phoneNumbers);
+builder.addPhoneNumbers(newPhoneNumber);
 ```
 
 The canonical PhoneNumber.Types are
@@ -391,7 +370,7 @@ Photo newPhoto02 = new Photo.Builder()
 List<Photo> photos = new ArrayList<>();
 photos.add(newPhoto);
 photos.add(newPhoto02);
-builder.setPhotos(photos);
+builder.addPhotos(photos);
 ```
 
 The canonical Photo.Types are
@@ -438,9 +417,7 @@ String value = firstRole.getValue();
 Role newRole = new Role.Builder()
             	.setValue("example Student")
             	.build();
-List<Role> roles = new ArrayList<>();
-roles.add(newRole);
-builder.setRoles(roles);
+builder.addRoles(newRole);
 ```
 
 ### timezone
@@ -507,9 +484,7 @@ String value = firstCertificate.getValue();
 X509Certificate newX509Certificate = new X509Certificate.Builder()
             	.setValue(<ENCODED_CERTIFICATE>)
             	.build();
-List<X509Certificate> x509Certificates = new ArrayList<>();
-x509Certificates.add(newX509Certificate);
-builder.setX509Certificates(x509Certificates);
+builder.addX509Certificate(newX509Certificate);
 ```
 
 ### Extensions
