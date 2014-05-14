@@ -1,3 +1,7 @@
+## from release 0.42 to 1.0
+
+* Renamed all setMultiValue-Methods to addMultiValue
+
 ## from release 0.41 to 0.42
 
 * Creating an extension follows the builder pattern now. You can create an extension now the following way:
