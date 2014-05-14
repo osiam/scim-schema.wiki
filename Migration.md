@@ -10,7 +10,7 @@ Example:
 
 instead of:
 
-> setEmails(List<Email> emails)
+`setEmails(List<Email> emails)`
 
 ## from release 0.41 to 0.42
 
