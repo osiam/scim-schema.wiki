@@ -2,6 +2,15 @@
 
 * Renamed all setMultiValue-Methods to addMultiValue
 
+Example:
+
+> addEmails(Collection<Email> emails)
+> addEmail(Email email)
+
+instead of:
+
+> setEmails(List<Email> emails)
+
 ## from release 0.41 to 0.42
 
 * Creating an extension follows the builder pattern now. You can create an extension now the following way:
