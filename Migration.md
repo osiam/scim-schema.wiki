@@ -5,6 +5,7 @@
 Example:
 
 > addEmails(Collection<Email> emails)
+
 > addEmail(Email email)
 
 instead of:
