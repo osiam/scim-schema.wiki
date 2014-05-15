@@ -17,6 +17,7 @@ The actual version can be found at [maven central](http://search.maven.org/#sear
   
 ## [Migration](https://github.com/osiam/scim-schema/wiki/Migration)
 
+## [Long Time Service Versions](https://github.com/osiam/scim-schema/wiki/LTS)
 
 ## related Projects
 * [OSIAM](https://github.com/osiam/server)
